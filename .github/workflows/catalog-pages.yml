@@ -1,0 +1,49 @@
+name: Publish ATOMGARD catalog
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'atomgard-pages-*.zip'
+      - '.github/workflows/catalog-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: atomgard-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Assemble public catalog files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          for edition in original light night-drive technical-red expo-redline photo; do
+            unzip -q "atomgard-pages-${edition}.zip" -d _site
+            test -s "_site/${edition}/index.html"
+            test -s "_site/${edition}/p/001.webp"
+          done
+          test -s _site/index.html
+          test -f _site/.nojekyll
+          test "$(find _site -path '*/p/*.webp' | wc -l)" -eq 647
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
