@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Интерактивный каталог ATOMGARD, редакция 06"><meta name="theme-color" content="#0c0d10"><title>ATOMGARD — Каталог на пружине</title><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="reader.js"></script>
+<header class="mast">
+<div class="mark"><i></i><div><strong>ATOMGARD</strong><span>КАТАЛОГ МАТЕРИАЛОВ</span></div></div>
+<div class="topactions">
+<button class="btn" id="contents" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 6h12 M9 12h12 M9 18h12 M3 6h2 M3 12h2 M3 18h2"/></svg><span>Оглавление</span></button></div>
+</header>
+<main>
+<div class="caption"><span class="chapter" id="chapter">Обложка</span><span class="edition"><span id="spreadcount">01 / 121</span> <b></b> РЕДАКЦИЯ 06 <b></b> A4</span></div>
+<div id="viewport" class="viewport"><div class="area" id="area"><div id="book" class="book" tabindex="0" aria-label="Каталог. Листайте стрелками или проведите справа налево.">
+<div class="cover-note" aria-hidden="true"><div><span>КАТАЛОГ НА ПРУЖИНЕ</span><strong>ATOMGARD</strong><p>Потяните правый край обложки влево,<br>чтобы раскрыть каталог.</p></div></div>
+<div class="leafside leftside" id="leftside" hidden><div class="piles" aria-hidden="true"></div><div class="stock"></div><img id="leftpage" class="page" alt="" draggable="false"><div class="sheen"></div><div class="targets" id="lefttargets"></div></div>
+<div class="leafside rightside"><div class="piles" aria-hidden="true"></div><div class="stock"></div><img id="page" class="page" alt="Страница каталога" draggable="false" fetchpriority="high" src="p/001.webp" width="1900" height="1344"><div class="sheen"></div><div class="targets" id="targets"></div></div>
+<div class="leaf-shadow" id="shadow"></div><canvas id="turn" aria-hidden="true"></canvas><div class="binding" id="binding" aria-hidden="true"></div>
+</div></div></div>
+<div class="deck">
+<div class="scale" aria-label="Масштаб"><button class="square" id="minus" type="button" aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="zoomstate" id="actual" type="button" title="Подогнать страницу">100%</button><button class="square" id="plus" type="button" aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg></button></div>
+<div class="nav"><button id="prev" class="square" aria-label="Предыдущая страница" title="Предыдущая страница"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><form id="goto" aria-label="Перейти к странице"><input id="num" type="text" inputmode="numeric" maxlength="3" aria-label="Номер страницы" value="1"><span id="total">/ 121</span></form><button id="next" class="square go" aria-label="Следующая страница" title="Следующая страница"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<div class="hints"><svg viewBox="0 0 24 24"><path d="M4 8h16 M4 16h16 M8 4 4 8l4 4 M16 12l4 4-4 4"/></svg><span>Листайте справа налево</span></div></div>
+<div class="progress" aria-hidden="true"><div id="progress"></div></div>
+<span id="live" class="sr" aria-live="polite"></span>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="panel-head"><div><span class="eyebrow">РЕДАКЦИЯ 06</span><h1 id="panelTitle">Оглавление</h1></div><button id="close" class="square" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12 M18 6 6 18"/></svg></button></div><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5"/></svg><input id="search" type="search" placeholder="Найти материал или серию" autocomplete="off"></label><div id="results" class="list"></div></dialog>
+<noscript>Для листания каталога включите JavaScript.</noscript>
+</html>
